@@ -1,0 +1,32 @@
+import java.util.*;
+import java.math.BigInteger;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        StringBuilder sb = new StringBuilder();
+
+        System.out.println("Paste JSON input (type END in a new line when done):");
+        while (in.hasNextLine()) {
+            String line = in.nextLine();
+            if (line.trim().equalsIgnoreCase("END")) break;
+            sb.append(line).append("\n");
+        }
+        String s = sb.toString();
+        int n = Integer.parseInt(s.split("\"n\":")[1].split(",")[0].trim());
+        int k = Integer.parseInt(s.split("\"k\":")[1].split("}")[0].trim());
+        ArrayList<BigInteger> roots = new ArrayList<>();
+        String[] parts = s.split("\\{");
+        for (String part : parts) {
+            if (part.contains("\"base\"") && part.contains("\"value\"")) {
+                String bs = part.split("\"base\":")[1].split(",")[0].replace("\"","").trim();
+                String vs = part.split("\"value\":")[1].split("}")[0].replace("\"","").trim();
+                int base = Integer.parseInt(bs);
+                BigInteger dec = new BigInteger(vs, base);
+                roots.add(dec);
+            }
+        }
+        BigInteger c = roots.get(0);
+        System.out.println(c);
+    }
+}
